@@ -83,3 +83,44 @@ jobs:
           name: bskn-tr-playwright-report
           path: sites/bskn-tr/test-results
           retention-days: 7
+
+  diet-bskn-tr:
+    name: diet.bskn.tr
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sites/diet-bskn-tr
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: sites/diet-bskn-tr/.nvmrc
+          cache: npm
+          cache-dependency-path: sites/diet-bskn-tr/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build + checks
+        run: npm run build
+
+      - name: Validate Cloudflare config
+        run: npx wrangler deploy --dry-run --outdir .wrangler/dry-run
+
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Smoke tests (desktop + phone)
+        run: npm test
+
+      - name: Upload test report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diet-bskn-tr-playwright-report
+          path: sites/diet-bskn-tr/test-results
+          retention-days: 7

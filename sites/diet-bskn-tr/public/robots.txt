@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diet.bskn.tr/sitemap.xml
