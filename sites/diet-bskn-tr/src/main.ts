@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
+import { buildChart, type Chart } from "./chart.ts";
 
 const root = document.documentElement;
 const KEY = "diet-motion";
@@ -49,19 +50,68 @@ function headerState(): void {
   io.observe(hero);
 }
 
-function drawTicks(): void {
-  const g = $(".clock__ticks");
-  if (!g) return;
+const C = 220;
+const polar = (h: number, r: number) => {
+  const a = (h / 24) * Math.PI * 2;
+  return [C + Math.sin(a) * r, C - Math.cos(a) * r] as const;
+};
+
+/** Saat kadranı: dakika ve saat çentikleri, saat rakamları, 12:00 ve 20:00 işaretleri. */
+function drawClock(): void {
   const ns = "http://www.w3.org/2000/svg";
-  for (let h = 0; h < 24; h++) {
-    const a = (h / 24) * Math.PI * 2;
-    const r1 = h % 6 === 0 ? 166 : 172;
-    const line = document.createElementNS(ns, "line");
-    line.setAttribute("x1", String(200 + Math.sin(a) * r1));
-    line.setAttribute("y1", String(200 - Math.cos(a) * r1));
-    line.setAttribute("x2", String(200 + Math.sin(a) * 180));
-    line.setAttribute("y2", String(200 - Math.cos(a) * 180));
-    g.appendChild(line);
+  const mk = (tag: string, attrs: Record<string, string | number>, parent: Element) => {
+    const e = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    parent.appendChild(e);
+    return e;
+  };
+  const ticks = $(".clock__ticks");
+  const nums = $(".clock__nums");
+  const marks = $(".clock__marks");
+  if (!ticks || !nums || !marks) return;
+  for (let q = 0; q < 96; q++) {
+    const h = q / 4;
+    const major = q % 4 === 0;
+    const [x1, y1] = polar(h, major ? 184 : 191);
+    const [x2, y2] = polar(h, 197);
+    mk("line", { x1, y1, x2, y2, class: major ? "tick tick--h" : "tick" }, ticks);
+  }
+  for (let h = 0; h < 24; h += 2) {
+    const [x, y] = polar(h, 170);
+    const t = mk("text", { x, y: y + 4, "text-anchor": "middle", class: h % 6 === 0 ? "num num--main" : "num" }, nums);
+    t.textContent = String(h).padStart(2, "0");
+  }
+  for (const [h, label] of [
+    [12, "orucu aç"],
+    [20, "son öğün"],
+  ] as const) {
+    const [x, y] = polar(h, 150);
+    mk("circle", { cx: x, cy: y, r: 9, class: "mark" }, marks);
+    const [lx, ly] = polar(h, 108);
+    const t = mk("text", { x: lx, y: ly + 4, "text-anchor": "middle", class: "mark-lab" }, marks);
+    t.textContent = label;
+  }
+  $(".clock__hand")?.setAttribute("transform", `rotate(${(20 / 24) * 360} ${C} ${C})`);
+}
+
+function clockReadout(h: number): void {
+  const t = ((h % 24) + 24) % 24;
+  const hh = Math.floor(t);
+  const mm = Math.floor((t - hh) * 60 / 15) * 15;
+  const big = $(".clock__big");
+  const phase = $(".clock__phase");
+  const small = $(".clock__small");
+  if (!big || !phase || !small) return;
+  big.textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  const eating = t >= 12 && t < 20;
+  if (eating) {
+    const left = 20 - t;
+    phase.textContent = "Yeme penceresi";
+    small.textContent = `kapanmasına ${Math.floor(left)} sa ${Math.round(((left % 1) * 60) / 15) * 15} dk`;
+  } else {
+    const since = (t - 20 + 24) % 24;
+    phase.textContent = "Oruç";
+    small.textContent = `${Math.floor(since)} sa ${Math.round(((since % 1) * 60) / 15) * 15} dk · hedef 16 sa`;
   }
 }
 
@@ -74,11 +124,15 @@ function heroScene(): void {
 
   // Kaydırınca fotoğraf çerçeveye küçülür, başlık yukarı çekilir.
   gsap
-    .timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "+=90%", pin: true, scrub: 0.5 } })
-    .fromTo(".hero__media", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(7% 5% 7% 5%)", ease: "none" }, 0)
+    .timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "+=160%", pin: true, scrub: 0.5 } })
+    .fromTo(".hero__media", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(7% 5% 7% 5% round 28px)", ease: "none" }, 0)
     .fromTo(".hero__media img", { scale: 1.18 }, { scale: 1, ease: "none" }, 0)
-    .to(".hero__copy", { yPercent: -22, opacity: 0, ease: "none" }, 0.15)
-    .to(".hero__cue", { opacity: 0, ease: "none", duration: 0.2 }, 0);
+    .to(".hero__copy", { yPercent: -22, opacity: 0, ease: "none", duration: 0.6 }, 0.1)
+    .to(".hero__cue", { opacity: 0, ease: "none", duration: 0.2 }, 0)
+    // Siyah-beyaz fotoğraf, birebir aynı kadrajdaki blueprint çizimine dönüşür.
+    .fromTo(".hero .bp", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", duration: 0.7 }, 0.35)
+    .fromTo(".hero .scan", { top: "0%", opacity: 1 }, { top: "100%", ease: "none", duration: 0.7 }, 0.35)
+    .to(".hero .scan", { opacity: 0, duration: 0.05 }, 1.05);
 }
 
 function plateScene(): void {
@@ -87,9 +141,13 @@ function plateScene(): void {
   const frames = $$<HTMLElement>(".pframe", section);
   const steps = $$<HTMLElement>(".pstep", section);
   const now = $(".plate__now", section);
+  const starts = [0, 1, 3, 5].map((v) => v / 7); // her karenin zaman çizelgesindeki başlangıcı
 
   const setStep = (p: number) => {
-    const active = Math.min(3, Math.floor(p * 4.05));
+    let active = 0;
+    starts.forEach((s0, i) => {
+      if (p >= s0 - 0.001) active = i;
+    });
     steps.forEach((s, i) => {
       s.classList.toggle("is-on", i <= active);
       s.classList.toggle("is-current", i === active);
@@ -99,51 +157,72 @@ function plateScene(): void {
   setStep(0);
 
   const tl = gsap.timeline({
+    defaults: { ease: "none" },
     scrollTrigger: {
       trigger: section,
       start: "top top",
-      end: "+=320%",
+      end: "+=420%",
       pin: $(".plate__pin", section),
       scrub: 0.6,
       onUpdate: (st) => setStep(st.progress),
     },
   });
-  // 1) Ekmek: "azalır" — renk ve ışık çekilir.
-  tl.to(frames[0]!.querySelector("img"), { filter: "grayscale(1) brightness(0.45)", scale: 1.06, duration: 1, ease: "none" });
-  // 2–4) Sonraki fotoğraflar alttan açılır, içeriden hafif yakınlaşma ile oturur.
-  frames.slice(1).forEach((f) => {
-    tl.fromTo(f, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.inOut" })
-      .fromTo(f.querySelector("img"), { scale: 1.3 }, { scale: 1, duration: 1.4, ease: "power2.out" }, "<");
+  frames.forEach((f, i) => {
+    if (i > 0) {
+      tl.fromTo(f, { clipPath: "inset(100% 0% 0% 0% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 24px)", duration: 0.8, ease: "power2.inOut" })
+        .fromTo(f.querySelector("img"), { scale: 1.25 }, { scale: 1, duration: 1, ease: "power2.out" }, "<")
+        .to({}, { duration: 0.2 });
+    }
+    // Fotoğraf → blueprint: tarama çizgisi yukarıdan aşağı iner, çizim birebir üstüne kurulur.
+    tl.fromTo(f.querySelector(".bp"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8 })
+      .fromTo(f.querySelector(".scan"), { top: "0%", opacity: 1 }, { top: "100%", duration: 0.8 }, "<")
+      .to(f.querySelector(".scan"), { opacity: 0, duration: 0.05 })
+      .to({}, { duration: 0.15 });
   });
 }
 
 function clockScene(): void {
   const section = $("#oruc");
   if (!section) return;
+  const hand = { h: 20 };
   gsap
-    .timeline({ scrollTrigger: { trigger: section, start: "top top", end: "+=180%", pin: $(".diagram__pin", section), scrub: 0.6 } })
-    .fromTo(".clock__fast", { strokeDasharray: "0 24" }, { strokeDasharray: "16 24", ease: "none", duration: 2 }, 0)
-    .fromTo(".clock__eat", { strokeDasharray: "0 24" }, { strokeDasharray: "8 24", ease: "none", duration: 1 }, 2)
-    .fromTo(".clock__hand", { rotate: 0 }, { rotate: 360, svgOrigin: "200 200", ease: "none", duration: 3 }, 0)
+    .timeline({ scrollTrigger: { trigger: section, start: "top top", end: "+=220%", pin: $(".diagram__pin", section), scrub: 0.6 } })
+    .fromTo(".clock__fast", { strokeDasharray: "0 24" }, { strokeDasharray: "16 8", ease: "none", duration: 1 }, 0)
+    .fromTo(".clock__eat", { strokeDasharray: "0 24" }, { strokeDasharray: "8 16", ease: "none", duration: 0.5 }, 1)
+    .from(".clock__marks", { opacity: 0, duration: 0.3 }, 1.4)
+    .to(hand, {
+      h: 44,
+      ease: "none",
+      duration: 3,
+      onUpdate: () => {
+        $(".clock__hand")?.setAttribute("transform", `rotate(${(hand.h / 24) * 360} ${C} ${C})`);
+        clockReadout(hand.h);
+      },
+    }, 1.5)
     .from($$(".note", section), { y: 20, opacity: 0, stagger: 0.6, duration: 0.6 }, 0.3);
 }
 
+let chart: Chart | null = null;
+
 function curveScene(): void {
   const section = $("#kan-sekeri");
-  if (!section) return;
-  gsap
-    .timeline({ scrollTrigger: { trigger: section, start: "top top", end: "+=160%", pin: $(".diagram__pin", section), scrub: 0.6 } })
-    .fromTo(".curve__high", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", duration: 2 })
-    .from(".curve__label--high", { opacity: 0, duration: 0.4, stagger: 0.3 }, 0.8)
-    .fromTo(".curve__low", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", duration: 2 }, 2)
-    .from(".curve__label--low", { opacity: 0, duration: 0.4 }, 3.4);
+  if (!section || !chart) return;
+  const c = chart;
+  const state = { p: 0 };
+  c.set(0);
+  gsap.to(state, {
+    p: 1,
+    ease: "none",
+    onUpdate: () => c.set(state.p),
+    scrollTrigger: { trigger: section, start: "top top", end: "+=260%", pin: $(".diagram__pin", section), scrub: 0.6 },
+  });
 }
 
 function interlude(): void {
   const sec = $(".interlude");
   if (!sec) return;
   gsap.fromTo(".interlude img", { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.fromTo(sec, { clipPath: "inset(0% 18% 0% 18%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "top 20%", scrub: true } });
+  gsap.fromTo(sec, { clipPath: "inset(0% 18% 0% 18% round 26px)" }, { clipPath: "inset(0% 4% 0% 4% round 26px)", ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "top 20%", scrub: true } });
   const split = SplitText.create(".interlude__line", { type: "words" });
   gsap.from(split.words, { opacity: 0.12, stagger: 0.1, ease: "none", scrollTrigger: { trigger: sec, start: "top 60%", end: "center center", scrub: true } });
 }
@@ -178,8 +257,13 @@ function reveals(): void {
 }
 
 function start(): void {
-  drawTicks();
+  drawClock();
   headerState();
+  const svg = $<SVGSVGElement>(".chart");
+  if (svg) {
+    chart = buildChart(svg);
+    chart.set(1);
+  }
   const on = motionAllowed();
   setupToggle(on);
   if (!on) return;

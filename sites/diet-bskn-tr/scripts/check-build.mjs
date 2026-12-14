@@ -29,7 +29,7 @@ for (const f of readdirSync(join(dist, "assets"))) {
   console.log(`${("assets/" + f).padEnd(40)} ${kb(size)} gzip`);
   if (size > budget[ext]) fail.push(`${f} bütçeyi aşıyor (${kb(size)})`);
 }
-for (const f of ["404.html", "robots.txt", "sitemap.xml", "favicon.svg", "_headers", "img/hero-1600.webp", "img/hero-800.webp"]) {
+for (const f of ["404.html", "robots.txt", "sitemap.xml", "favicon.svg", "_headers", "img/hero-bw-1600.webp", "img/hero-bp-1600.webp", "img/salmon-bp-800.webp"]) {
   if (!existsSync(join(dist, f))) fail.push(`${f} yok`);
 }
 
