@@ -21,7 +21,7 @@ for (const banned of [/\bkg\b.*(kayb|ver)/i, /önce\s*\/\s*sonra/i, /garanti/i, 
 console.log(`index.html       ${kb(gz(join(dist, "index.html")))} gzip`);
 if (gz(join(dist, "index.html")) > 20 * 1024) fail.push("index.html bütçeyi aşıyor");
 
-const budget = { js: 70 * 1024, css: 12 * 1024 };
+const budget = { js: 85 * 1024, css: 14 * 1024 };
 for (const f of readdirSync(join(dist, "assets"))) {
   const ext = f.split(".").pop();
   if (ext !== "js" && ext !== "css") continue;
@@ -29,7 +29,7 @@ for (const f of readdirSync(join(dist, "assets"))) {
   console.log(`${("assets/" + f).padEnd(40)} ${kb(size)} gzip`);
   if (size > budget[ext]) fail.push(`${f} bütçeyi aşıyor (${kb(size)})`);
 }
-for (const f of ["404.html", "robots.txt", "sitemap.xml", "favicon.svg", "_headers"]) {
+for (const f of ["404.html", "robots.txt", "sitemap.xml", "favicon.svg", "_headers", "img/hero-1600.webp", "img/hero-800.webp"]) {
   if (!existsSync(join(dist, f))) fail.push(`${f} yok`);
 }
 

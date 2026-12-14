@@ -8,145 +8,134 @@
       name="description"
       content="Diyetisyen Özge Dalgıç: düşük karbonhidrat, ketojenik beslenme ve aralıklı oruç üzerine bilgilendirme; kişiye özel, birebir online beslenme danışmanlığı."
     />
-    <meta name="theme-color" content="#f5efe4" />
+    <meta name="theme-color" content="#0e100e" />
     <link rel="canonical" href="https://diet.bskn.tr/" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="./img/hero-1600.webp" imagesrcset="./img/hero-800.webp 800w, ./img/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:title" content="Dyt. Özge Dalgıç" />
     <meta property="og:description" content="Düşük karbonhidrat, ketojenik beslenme ve aralıklı oruç üzerine bilgilendirme ve kişiye özel online danışmanlık." />
     <meta property="og:url" content="https://diet.bskn.tr/" />
+    <meta property="og:image" content="https://diet.bskn.tr/img/hero-1600.webp" />
   </head>
   <body>
     <a class="skip" href="#icerik">İçeriğe geç</a>
 
     <header class="top">
-      <a class="brand" href="#tabak" aria-label="Özge Dalgıç — başa dön">
-        <span class="brand__mark" aria-hidden="true">ÖD</span>
-        <span class="brand__text"><strong>Özge Dalgıç</strong><span>Diyetisyen</span></span>
+      <a class="brand" href="#giris" aria-label="Özge Dalgıç — başa dön">
+        <span class="brand__name">Özge Dalgıç</span>
+        <span class="brand__role">Diyetisyen</span>
       </a>
       <nav class="top__nav" aria-label="Bölümler">
-        <a href="#bilgi">Bilgi köşesi</a>
+        <a href="#tabak">Yaklaşım</a>
+        <a href="#bilgi">Bilgi</a>
         <a href="#programlar">Programlar</a>
         <a href="#iletisim" class="top__cta">Bilgi al</a>
       </nav>
     </header>
 
     <main id="icerik">
-      <!-- 1 · TABAK: kaydırdıkça tabak dolar -->
-      <section class="scene scene--plate" id="tabak" aria-labelledby="tabak-baslik">
-        <div class="scene__pin">
-          <div class="scene__copy">
-            <p class="eyebrow">Düşük karbonhidrat · Ketojenik · Aralıklı oruç</p>
-            <h1 id="tabak-baslik" class="display">Tabağını yeniden kurmak,<br /><em>kalori saymadan.</em></h1>
-            <ol class="steps" aria-label="Tabağın yapısı">
-              <li class="step" data-step="0"><span>01</span> Rafine karbonhidrat ve şeker azalır.</li>
-              <li class="step" data-step="1"><span>02</span> Sebze ve yeşillik tabağın tabanı olur.</li>
-              <li class="step" data-step="2"><span>03</span> Yeterli protein: yumurta, balık, et.</li>
-              <li class="step" data-step="3"><span>04</span> Doğal yağlar: zeytinyağı, avokado, kuruyemiş.</li>
+      <!-- GİRİŞ: tam ekran fotoğraf, kaydırınca çerçeveye küçülür -->
+      <section class="hero" id="giris" aria-labelledby="giris-baslik">
+        <div class="hero__media">
+          <img
+            src="./img/hero-1600.webp"
+            srcset="./img/hero-800.webp 800w, ./img/hero-1600.webp 1600w"
+            sizes="100vw"
+            width="1600"
+            height="1067"
+            alt="Koyu zeminde beyaz tabakta haşlanmış yumurta, kuşkonmaz ve yeşillik; yanında bir fincan kahve."
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero__copy">
+          <p class="kicker">Düşük karbonhidrat · Ketojenik beslenme · Aralıklı oruç</p>
+          <h1 id="giris-baslik" class="hero__title">Tabağını yeniden kurmak, <em>kalori saymadan.</em></h1>
+          <p class="hero__lede">Kişiye özel, birebir ve online beslenme danışmanlığı.</p>
+        </div>
+        <p class="hero__cue" aria-hidden="true"><span></span>Kaydır</p>
+      </section>
+
+      <!-- TABAK: kaydırdıkça fotoğraflar birbirinin üzerine açılır -->
+      <section class="plate" id="tabak" aria-labelledby="tabak-baslik">
+        <div class="plate__pin">
+          <div class="plate__copy">
+            <h2 id="tabak-baslik" class="title">Bir tabak, dört karar.</h2>
+            <ol class="plate__steps">
+              <li class="pstep" data-i="0">
+                <h3>Rafine karbonhidrat ve şeker azalır.</h3>
+                <p>Beyaz ekmek, şekerli içecekler ve paketli atıştırmalıklar tabağın merkezinden çıkar.</p>
+              </li>
+              <li class="pstep" data-i="1">
+                <h3>Sebze, tabağın tabanı olur.</h3>
+                <p>Yeşillikler ve nişastası düşük sebzeler hacim ve lif sağlar.</p>
+              </li>
+              <li class="pstep" data-i="2">
+                <h3>Yeterli protein.</h3>
+                <p>Yumurta, balık ve et; ihtiyaca göre ayarlanır ve tokluğun temelidir.</p>
+              </li>
+              <li class="pstep" data-i="3">
+                <h3>Doğal yağlar.</h3>
+                <p>Zeytinyağı, avokado ve kuruyemiş; korkulan değil, planlanan bir bileşendir.</p>
+              </li>
             </ol>
-            <p class="scene__hint" aria-hidden="true">Kaydır ↓</p>
           </div>
-
-          <figure class="scene__art plate-art" aria-hidden="true">
-            <svg viewBox="0 0 400 400" class="plate">
-              <defs>
-                <radialGradient id="g-plate" cx="50%" cy="45%" r="60%">
-                  <stop offset="0" stop-color="#ffffff" />
-                  <stop offset="1" stop-color="#ece4d4" />
-                </radialGradient>
-              </defs>
-              <circle cx="200" cy="208" r="168" fill="#e3d8c3" opacity=".55" />
-              <circle cx="200" cy="200" r="168" fill="url(#g-plate)" stroke="#dccfb6" stroke-width="2" />
-              <circle cx="200" cy="200" r="122" fill="none" stroke="#e7dcc8" stroke-width="2" />
-
-              <!-- kaldırılan: ekmek / şeker (ilk adımda uçup gider) -->
-              <g class="food food--out" data-group="0">
-                <rect x="150" y="150" width="70" height="52" rx="14" fill="#e2b77a" />
-                <rect x="157" y="157" width="56" height="38" rx="10" fill="#f3d9a8" />
-                <rect x="232" y="182" width="26" height="26" rx="5" fill="#ffffff" stroke="#e5ddd0" />
-                <rect x="244" y="212" width="26" height="26" rx="5" fill="#ffffff" stroke="#e5ddd0" />
-              </g>
-
-              <!-- yeşillik -->
-              <g class="food" data-group="1">
-                <path d="M110 230c10-40 50-58 80-50-6 34-40 60-80 50z" fill="#5f8f3e" />
-                <path d="M110 230c22-16 44-30 80-50" stroke="#3f6a2a" stroke-width="2" fill="none" />
-                <path d="M128 268c4-36 40-60 74-58-2 32-34 60-74 58z" fill="#78a64d" />
-                <path d="M128 268c18-20 40-38 74-58" stroke="#4d7a32" stroke-width="2" fill="none" />
-                <path d="M96 192c16-30 52-38 74-26-12 26-46 40-74 26z" fill="#4a7a35" />
-                <circle cx="176" cy="290" r="11" fill="#d94f3b" /><circle cx="196" cy="300" r="9" fill="#e5654f" />
-                <path d="M150 300a16 9 0 1 0 32 0" fill="#9cc26b" />
-              </g>
-
-              <!-- protein: somon + yumurta -->
-              <g class="food" data-group="2">
-                <path d="M210 110c40-12 86 2 100 26 6 12-6 22-20 22-34 2-62 6-90-4-14-6-10-38 10-44z" fill="#ef8a5c" />
-                <path d="M222 118c4 12 4 24 0 36M246 114c4 14 4 28 0 42M270 116c4 14 4 28 0 40M292 124c3 10 3 22 0 32" stroke="#fbd2bd" stroke-width="3" fill="none" stroke-linecap="round" />
-                <ellipse cx="282" cy="236" rx="34" ry="26" fill="#ffffff" stroke="#efe6d6" />
-                <circle cx="284" cy="236" r="13" fill="#f4b733" />
-                <ellipse cx="248" cy="276" rx="30" ry="22" fill="#ffffff" stroke="#efe6d6" />
-                <circle cx="250" cy="276" r="11" fill="#f2a92a" />
-              </g>
-
-              <!-- doğal yağlar: avokado, zeytin, ceviz, zeytinyağı -->
-              <g class="food" data-group="3">
-                <path d="M300 168c22 6 34 34 26 58-8 22-34 30-52 18-16-12-16-40-4-58 8-12 18-20 30-18z" fill="#3f5f22" />
-                <path d="M300 178c16 6 24 28 18 46-6 16-24 22-38 14-12-8-12-30-4-44 6-10 14-18 24-16z" fill="#c8d77c" />
-                <circle cx="296" cy="208" r="13" fill="#8b5a2b" />
-                <ellipse cx="160" cy="128" rx="10" ry="7" fill="#2f2f24" /><ellipse cx="180" cy="120" rx="10" ry="7" fill="#3c3b2c" />
-                <ellipse cx="172" cy="138" rx="10" ry="7" fill="#2a2a20" />
-                <path d="M228 312c6-10 22-10 26 0 4 10-6 18-14 18s-16-8-12-18z" fill="#a8743f" />
-                <path d="M262 300c6-10 22-10 26 0 4 10-6 18-14 18s-16-8-12-18z" fill="#b8844c" />
-                <circle cx="214" cy="236" r="6" fill="#d9a93a" opacity=".9" /><circle cx="226" cy="250" r="4" fill="#d9a93a" opacity=".85" />
-                <circle cx="200" cy="254" r="5" fill="#e0b54a" opacity=".85" />
-              </g>
-            </svg>
-          </figure>
+          <div class="plate__stage" aria-hidden="true">
+            <figure class="pframe" data-i="0">
+              <img src="./img/bread-1600.webp" srcset="./img/bread-800.webp 800w, ./img/bread-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1066" alt="" loading="lazy" />
+            </figure>
+            <figure class="pframe" data-i="1">
+              <img src="./img/tomato-1600.webp" srcset="./img/tomato-800.webp 800w, ./img/tomato-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1067" alt="" loading="lazy" />
+            </figure>
+            <figure class="pframe" data-i="2">
+              <img src="./img/salmon-1600.webp" srcset="./img/salmon-800.webp 800w, ./img/salmon-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1200" alt="" loading="lazy" />
+            </figure>
+            <figure class="pframe" data-i="3">
+              <img src="./img/avocado-1600.webp" srcset="./img/avocado-800.webp 800w, ./img/avocado-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="2400" alt="" loading="lazy" />
+            </figure>
+            <p class="plate__count"><span class="plate__now">1</span> / 4</p>
+          </div>
         </div>
       </section>
 
-      <!-- 2 · ARALIKLI ORUÇ: saat kadranı -->
-      <section class="scene scene--clock" id="oruc" aria-labelledby="oruc-baslik">
-        <div class="scene__pin">
-          <figure class="scene__art clock-art" aria-hidden="true">
+      <!-- ARALIKLI ORUÇ -->
+      <section class="diagram diagram--clock" id="oruc" aria-labelledby="oruc-baslik">
+        <div class="diagram__pin">
+          <figure class="diagram__art" aria-hidden="true">
             <svg viewBox="0 0 400 400" class="clock">
-              <circle cx="200" cy="200" r="170" fill="#fffaf1" stroke="#e2d6c0" stroke-width="2" />
-              <g class="clock__ticks" stroke="#c9bba1" stroke-width="2"></g>
-              <circle class="clock__track" cx="200" cy="200" r="140" fill="none" stroke="#efe6d6" stroke-width="26" />
-              <!-- 16 saat oruç (yeşil), 8 saat yeme penceresi (kiremit) -->
-              <circle class="clock__fast" cx="200" cy="200" r="140" fill="none" stroke="#2f4a3a" stroke-width="26"
-                pathLength="24" stroke-dasharray="16 24" transform="rotate(-90 200 200)" />
-              <circle class="clock__eat" cx="200" cy="200" r="140" fill="none" stroke="#c8693f" stroke-width="26"
-                pathLength="24" stroke-dasharray="8 24" stroke-dashoffset="-16" transform="rotate(-90 200 200)" />
-              <line class="clock__hand" x1="200" y1="200" x2="200" y2="74" stroke="#1f2a24" stroke-width="5" stroke-linecap="round" />
-              <circle cx="200" cy="200" r="9" fill="#1f2a24" />
-              <text x="200" y="186" text-anchor="middle" class="clock__big">16 : 8</text>
-              <text x="200" y="232" text-anchor="middle" class="clock__small">oruç · yeme penceresi</text>
+              <g class="clock__ticks"></g>
+              <circle cx="200" cy="200" r="150" fill="none" class="clock__track" />
+              <circle class="clock__fast" cx="200" cy="200" r="150" fill="none" pathLength="24" stroke-dasharray="16 24" transform="rotate(-90 200 200)" />
+              <circle class="clock__eat" cx="200" cy="200" r="150" fill="none" pathLength="24" stroke-dasharray="8 24" stroke-dashoffset="-16" transform="rotate(-90 200 200)" />
+              <line class="clock__hand" x1="200" y1="200" x2="200" y2="66" />
+              <circle cx="200" cy="200" r="4" class="clock__pin" />
+              <text x="200" y="196" text-anchor="middle" class="clock__big">16 : 8</text>
+              <text x="200" y="232" text-anchor="middle" class="clock__small">ara · yeme penceresi</text>
             </svg>
           </figure>
-          <div class="scene__copy">
-            <p class="eyebrow">Aralıklı oruç</p>
-            <h2 id="oruc-baslik" class="display">Bir diyet değil,<br /><em>bir beslenme düzeni.</em></h2>
+          <div class="diagram__copy">
+            <p class="kicker">Aralıklı oruç</p>
+            <h2 id="oruc-baslik" class="title">Bir diyet değil, <em>bir düzen.</em></h2>
             <p class="lede">
-              Aralıklı oruç, günün belirli bir bölümünde yemek yiyip kalan saatlerde ara vermektir. Yaygın bir örnek 16 saat ara,
-              8 saat yeme penceresidir; doğru süre kişiden kişiye değişir.
+              Günün belirli bir bölümünde yemek yiyip kalan saatlerde ara vermek. Yaygın bir örnek 16 saat ara, 8 saat yeme
+              penceresidir; doğru süre kişiden kişiye değişir.
             </p>
-            <ul class="bullets">
-              <li class="bullet">Belirleyici olan yalnızca açlık süresi değil; <strong>orucu neyle açtığın</strong> ve yeme penceresinde tabağına ne koyduğundur.</li>
-              <li class="bullet">Zorlanmanın sık bir nedeni, “1 dilim peynir, 3 zeytin” gibi porsiyon hesabıyla klasik diyet kafasında kalmaktır. Hedef, <strong>doyarak</strong> beslenmektir.</li>
-              <li class="bullet">Süre ve düzen; yaşam tarzına, kan değerlerine ve hedeflere göre birlikte planlanır.</li>
+            <ul class="notes">
+              <li class="note">Belirleyici olan yalnızca açlık süresi değil; orucu neyle açtığın ve pencerede tabağına ne koyduğundur.</li>
+              <li class="note">Zorlanmanın sık bir nedeni porsiyon hesabıyla klasik diyet kafasında kalmaktır. Hedef doyarak beslenmektir.</li>
+              <li class="note">Süre ve düzen; yaşam tarzına, kan değerlerine ve hedeflere göre birlikte planlanır.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- 3 · KAN ŞEKERİ: iki eğri -->
-      <section class="scene scene--curve" id="kan-sekeri" aria-labelledby="kan-baslik">
-        <div class="scene__pin">
-          <div class="scene__copy">
-            <p class="eyebrow">Tatlı krizleri</p>
-            <h2 id="kan-baslik" class="display">İrade meselesi değil,<br /><em>bir döngü.</em></h2>
+      <!-- KAN ŞEKERİ -->
+      <section class="diagram diagram--curve" id="kan-sekeri" aria-labelledby="kan-baslik">
+        <div class="diagram__pin">
+          <div class="diagram__copy">
+            <p class="kicker">Tatlı krizleri</p>
+            <h2 id="kan-baslik" class="title">İrade meselesi değil, <em>bir döngü.</em></h2>
             <p class="lede">
               Karbonhidratı yüksek bir öğünden sonra kan şekeri hızla yükselir, ardından hızla düşer. Bu düşüş, akşamları gelen
               “bir lokmadan bir şey olmaz” isteğinin arkasındaki sık nedenlerden biridir.
@@ -155,125 +144,105 @@
               Tabaktaki karbonhidrat yükü azaltılıp protein ve doğal yağlarla dengelendiğinde dalgalanma azalır; çoğu kişi için
               iştahı yönetmek kolaylaşır.
             </p>
-            <p class="legend" aria-hidden="true">
-              <span class="legend__item legend__item--high">Karbonhidratı yüksek öğün</span>
-              <span class="legend__item legend__item--low">Dengeli, düşük karbonhidratlı öğün</span>
-            </p>
           </div>
-          <figure class="scene__art curve-art" aria-hidden="true">
+          <figure class="diagram__art" aria-hidden="true">
             <svg viewBox="0 0 420 300" class="curve">
-              <line x1="30" y1="260" x2="400" y2="260" stroke="#cdbfa6" stroke-width="2" />
-              <line x1="30" y1="30" x2="30" y2="260" stroke="#cdbfa6" stroke-width="2" />
-              <text x="34" y="24" class="curve__axis">kan şekeri</text>
-              <text x="400" y="284" text-anchor="end" class="curve__axis">zaman →</text>
-              <line x1="30" y1="160" x2="400" y2="160" stroke="#e5dbc8" stroke-dasharray="4 6" />
+              <line x1="20" y1="262" x2="410" y2="262" class="curve__axis" />
+              <line x1="20" y1="160" x2="410" y2="160" class="curve__base" />
               <path class="curve__high" pathLength="1"
-                d="M30 170 C60 170 70 60 100 52 C130 46 140 230 170 232 C196 234 200 120 226 92 C250 68 262 236 292 236 C318 236 330 150 356 160 C376 166 388 172 400 170"
-                fill="none" stroke="#c8693f" stroke-width="5" stroke-linecap="round" />
+                d="M20 170 C50 170 62 56 94 50 C126 44 138 232 168 234 C194 236 200 120 228 90 C252 66 264 238 296 238 C322 238 334 150 360 160 C382 168 396 172 410 170" />
               <path class="curve__low" pathLength="1"
-                d="M30 170 C70 170 90 136 130 138 C170 140 190 158 230 156 C270 154 290 140 330 142 C360 144 380 158 400 160"
-                fill="none" stroke="#2f4a3a" stroke-width="5" stroke-linecap="round" />
-              <g class="curve__dip">
-                <circle cx="170" cy="232" r="7" fill="#c8693f" />
-                <text x="182" y="250" class="curve__note">ani düşüş → tatlı isteği</text>
-              </g>
+                d="M20 170 C62 170 84 138 126 140 C168 142 190 158 232 156 C274 154 294 142 336 144 C366 146 388 158 410 160" />
+              <text x="176" y="258" class="curve__label curve__label--high">ani düşüş, ardından tatlı isteği</text>
+              <text x="300" y="132" class="curve__label curve__label--low">dengeli öğün</text>
+              <text x="66" y="40" class="curve__label curve__label--high">karbonhidratı yüksek öğün</text>
             </svg>
           </figure>
         </div>
       </section>
 
-      <!-- 4 · BİLGİ KÖŞESİ: yatay akan kartlar -->
+      <!-- TAM GENİŞLİK ARA GÖRSEL -->
+      <section class="interlude" aria-hidden="true">
+        <img src="./img/spread-1600.webp" srcset="./img/spread-800.webp 800w, ./img/spread-1600.webp 1600w" sizes="100vw" width="1600" height="1071" alt="" loading="lazy" />
+        <p class="interlude__line">Yasaklara boğulmadan, günlük hayata uyan bir düzen.</p>
+      </section>
+
+      <!-- BİLGİ: yatay akış -->
       <section class="strip" id="bilgi" aria-labelledby="bilgi-baslik">
         <div class="strip__head">
-          <p class="eyebrow">Bilgi köşesi</p>
-          <h2 id="bilgi-baslik" class="display display--sm">Sık sorulanlar, kısa cevaplar</h2>
+          <p class="kicker">Bilgi köşesi</p>
+          <h2 id="bilgi-baslik" class="title">Sık sorulanlar, kısa cevaplar.</h2>
         </div>
         <div class="strip__viewport">
           <ul class="strip__track">
             <li class="card">
-              <span class="card__num">01</span>
+              <img src="./img/olives-800.webp" width="800" height="533" alt="Yeşil ve siyah zeytinler." loading="lazy" />
               <h3>Ketojenik beslenme nedir?</h3>
-              <p>
-                Karbonhidratın belirgin şekilde kısıtlandığı, proteinin kişinin ihtiyacına göre ayarlandığı ve sağlıklı yağların
-                arttırıldığı bir beslenme modelidir. Amaç, vücudun enerjiyi ağırlıklı olarak yağdan elde ettiği bir duruma geçmesidir.
-              </p>
+              <p>Karbonhidratın belirgin şekilde kısıtlandığı, proteinin kişinin ihtiyacına göre ayarlandığı ve sağlıklı yağların arttırıldığı bir beslenme modeli. Amaç, vücudun enerjiyi ağırlıklı olarak yağdan elde etmesidir.</p>
             </li>
             <li class="card">
-              <span class="card__num">02</span>
+              <img src="./img/eggs-800.webp" width="800" height="533" alt="Koyu zeminde bez üzerinde kahverengi yumurtalar." loading="lazy" />
               <h3>İlk haftadaki halsizlik neden olur?</h3>
-              <p>
-                Geçişin ilk günlerinde görülebilen halsizlik ve baş ağrısı çoğunlukla diyetin “zor” olmasından değil, uyum
-                sürecindeki sıvı-elektrolit dengesi ve yetersiz yağ tüketiminden kaynaklanır. Bu dönem planlanarak hafifletilebilir.
-              </p>
+              <p>Geçişin ilk günlerindeki halsizlik ve baş ağrısı çoğunlukla diyetin zorluğundan değil, uyum sürecindeki sıvı-elektrolit dengesi ve yetersiz yağ tüketiminden kaynaklanır. Bu dönem planlanarak hafifletilebilir.</p>
             </li>
             <li class="card">
-              <span class="card__num">03</span>
+              <img src="./img/oil-800.webp" width="800" height="1110" alt="Cam şişede zeytinyağı ve zeytin dalı." loading="lazy" />
               <h3>Yağlar kilo aldırır mı?</h3>
-              <p>
-                Zeytinyağı, tereyağı, avokado gibi doğal yağlar tek başına sorun değildir. Çoğu zaman farkında olmadan tüketilen
-                gizli şeker ve yüksek karbonhidrat asıl yükü oluşturur. Önemli olan tabağın bütünüdür.
-              </p>
+              <p>Zeytinyağı, tereyağı, avokado gibi doğal yağlar tek başına sorun değildir. Çoğu zaman fark edilmeden tüketilen gizli şeker ve yüksek karbonhidrat asıl yükü oluşturur.</p>
             </li>
             <li class="card">
-              <span class="card__num">04</span>
+              <img src="./img/walnuts-800.webp" width="800" height="571" alt="Koyu zeminde ceviz." loading="lazy" />
               <h3>Kalori saymak zorunda mıyım?</h3>
-              <p>
-                Bu yaklaşımda odak, her lokmanın kalorisinden çok yiyeceğin vücutta hangi hormonal yanıtı tetiklediğidir. Doyarak ve
-                iştahı kontrol altında tutarak ilerleyen bir düzen hedeflenir.
-              </p>
+              <p>Bu yaklaşımda odak, her lokmanın kalorisinden çok yiyeceğin vücutta tetiklediği hormonal yanıttır. Doyarak ve iştahı kontrol altında tutarak ilerleyen bir düzen hedeflenir.</p>
             </li>
             <li class="card">
-              <span class="card__num">05</span>
+              <img src="./img/plate-800.webp" width="800" height="533" alt="Koyu tabakta ızgara et ve sebzeler." loading="lazy" />
               <h3>Sosyal hayat ne olacak?</h3>
-              <p>
-                Diyet, arkadaş buluşmalarını ertelemek ya da restoranda sadece salata yemek demek değildir. Tek bir öğünden çok genel
-                rutin önemlidir; “ya hep ya hiç” yaklaşımı genellikle sürdürülemez.
-              </p>
+              <p>Diyet, arkadaş buluşmalarını ertelemek ya da restoranda sadece salata yemek demek değildir. Tek bir öğünden çok genel rutin önemlidir; “ya hep ya hiç” yaklaşımı genellikle sürdürülemez.</p>
             </li>
             <li class="card">
-              <span class="card__num">06</span>
+              <img src="./img/almonds-800.webp" width="800" height="533" alt="Koyu ahşap zeminde bir kâse badem." loading="lazy" />
               <h3>Herkes için uygun mu?</h3>
-              <p>
-                Hayır. Gebelik ve emzirme, böbrek hastalığı, tip 1 diyabet, düzenli ilaç kullanımı veya yeme bozukluğu öyküsü gibi
-                durumlarda ketojenik beslenme ve oruç uygulanmaz ya da yalnızca hekimle birlikte değerlendirilir.
-              </p>
+              <p>Hayır. Gebelik ve emzirme, böbrek hastalığı, tip 1 diyabet, düzenli ilaç kullanımı veya yeme bozukluğu öyküsü gibi durumlarda ketojenik beslenme ve oruç uygulanmaz ya da yalnızca hekimle birlikte değerlendirilir.</p>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- 5 · PROGRAMLAR -->
+      <!-- PROGRAMLAR: editoryal liste -->
       <section class="programs" id="programlar" aria-labelledby="program-baslik">
-        <p class="eyebrow">Programlar</p>
-        <h2 id="program-baslik" class="display display--sm">Kişiye özel, birebir, online</h2>
-        <p class="lede lede--narrow">
-          Hiçbiri grup çalışması değildir. Listeler yaşam tarzına, kan değerlerine ve hedeflere göre hazırlanır; süreç birebir takiple ilerler.
-        </p>
-        <div class="programs__grid">
-          <article class="program reveal">
-            <p class="program__len">4 hafta</p>
-            <h3>KetoFasting Kamp</h3>
-            <p>İlk iki hafta ketojenik beslenme; son iki hafta düşük karbonhidrat ve aralıklı oruç. Amaç, kısa bir başlangıcı sürdürülebilir bir düzene bağlamaktır.</p>
-          </article>
-          <article class="program reveal">
-            <p class="program__len">3 hafta</p>
-            <h3>Ketojenik Diyet Programı</h3>
-            <p>Ketojenik beslenmeye kontrollü bir giriş. Uyum dönemi planlanarak yürütülür. Belirli bir başlangıç tarihi yoktur.</p>
-          </article>
-          <article class="program reveal">
-            <p class="program__len">Süreli danışmanlık</p>
-            <h3>Kalorisiz Düşük Karbonhidrat</h3>
-            <p>Kalori saymadan, iştah kontrolü ve kan şekeri dengesi üzerine kurulu bir düzen. Günlük hayata uyum hedeflenir.</p>
-          </article>
+        <div class="programs__head">
+          <p class="kicker">Programlar</p>
+          <h2 id="program-baslik" class="title">Kişiye özel, birebir, online.</h2>
+          <p class="lede">Hiçbiri grup çalışması değildir. Listeler yaşam tarzına, kan değerlerine ve hedeflere göre hazırlanır; süreç birebir takiple ilerler.</p>
         </div>
+        <ul class="programs__list">
+          <li class="program">
+            <h3>KetoFasting Kamp</h3>
+            <p class="program__len">4 hafta</p>
+            <p class="program__text">İlk iki hafta ketojenik beslenme; son iki hafta düşük karbonhidrat ve aralıklı oruç. Kısa bir başlangıcı sürdürülebilir bir düzene bağlar.</p>
+          </li>
+          <li class="program">
+            <h3>Ketojenik Diyet Programı</h3>
+            <p class="program__len">3 hafta</p>
+            <p class="program__text">Ketojenik beslenmeye kontrollü bir giriş; uyum dönemi planlanarak yürütülür. Belirli bir başlangıç tarihi yoktur.</p>
+          </li>
+          <li class="program">
+            <h3>Kalorisiz Düşük Karbonhidrat</h3>
+            <p class="program__len">Süreli danışmanlık</p>
+            <p class="program__text">Kalori saymadan, iştah kontrolü ve kan şekeri dengesi üzerine kurulu, günlük hayata uyan bir düzen.</p>
+          </li>
+        </ul>
       </section>
 
-      <!-- 6 · HAKKINDA -->
+      <!-- HAKKINDA -->
       <section class="about" id="hakkinda" aria-labelledby="hakkinda-baslik">
-        <div class="about__mark reveal" aria-hidden="true">ÖD</div>
-        <div class="about__copy reveal">
-          <p class="eyebrow">Hakkında</p>
-          <h2 id="hakkinda-baslik" class="display display--sm">Dyt. Özge Dalgıç</h2>
+        <figure class="about__media">
+          <img src="./img/avohalf-1600.webp" srcset="./img/avohalf-800.webp 800w, ./img/avohalf-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="1067" alt="Ahşap zeminde yarım avokado." loading="lazy" />
+        </figure>
+        <div class="about__copy">
+          <p class="kicker">Hakkında</p>
+          <h2 id="hakkinda-baslik" class="title">Dyt. Özge Dalgıç</h2>
           <p class="lede">
             Düşük karbonhidrat, ketojenik beslenme ve aralıklı oruç üzerine çalışan diyetisyen. Danışanlarıyla online ve birebir
             çalışır; yasaklara boğulmayan, günlük hayata uyan bir düzen kurmayı hedefler.
@@ -282,10 +251,10 @@
         </div>
       </section>
 
-      <!-- 7 · İLETİŞİM -->
+      <!-- İLETİŞİM -->
       <section class="contact" id="iletisim" aria-labelledby="iletisim-baslik">
-        <h2 id="iletisim-baslik" class="display">Bilgi almak için</h2>
-        <p class="lede lede--narrow">Ön görüşme formunu doldurabilir ya da Instagram üzerinden mesaj gönderebilirsin.</p>
+        <h2 id="iletisim-baslik" class="contact__title">Bilgi almak için.</h2>
+        <p class="lede">Ön görüşme formunu doldurabilir ya da Instagram üzerinden mesaj gönderebilirsin.</p>
         <div class="contact__actions">
           <a class="btn btn--solid" href="https://docs.google.com/forms/d/e/1FAIpQLScNnNG7h4L5rYgYD_FwS-pfei1puDwGbAjP9cajvONoVUVhuA/viewform" rel="noopener" target="_blank">Ön görüşme formu</a>
           <a class="btn btn--line" href="https://www.instagram.com/dyt.ozgedalgic/" rel="noopener" target="_blank">Instagram · @dyt.ozgedalgic</a>
@@ -297,7 +266,7 @@
       <p>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; tanı ve tedavinin yerine geçmez. Sağlık sorunun varsa hekimine danış.</p>
       <p class="foot__meta">
         Son güncelleme: <time datetime="2026-12-14">14 Aralık 2026</time> · Site editörü: Murat Can Başkan ·
-        <a href="mailto:c@bskn.tr">c@bskn.tr</a>
+        <a href="mailto:c@bskn.tr">c@bskn.tr</a> · Fotoğraflar: Unsplash
       </p>
     </footer>
 
