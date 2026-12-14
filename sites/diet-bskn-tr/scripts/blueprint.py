@@ -258,7 +258,7 @@ def frame(pen: Pen, sheet: dict, h: float) -> None:
     pen.text((x0 + 16, y0 + 12), "TEKNİK ÇİZİM", pen.f["xs"], fill=c2)
     pen.text((x0 + 16, y0 + 32), sheet["title"], pen.fb["m"])
     for col, (k1, v1, k2, v2) in enumerate(
-        (("PROJE", "BESLENME DÜZENİ", "ÖLÇEK", "ÖLÇEKSİZ · TEMSİLİ"), ("PAFTA", f"{sheet['sheet']:02d} / 05", "KAYNAK", "DIET.BSKN.TR"))
+        (("PROJE", "BESLENME DÜZENİ", "ÖLÇEK", "ÖLÇEKSİZ · TEMSİLİ"), ("PAFTA", f"{sheet['sheet']:02d} / 05", "KAYNAK", "DIET.BID"))
     ):
         xx = x0 + 16 + col * 235
         pen.text((xx, y0 + 74), k1, pen.f["xs"], fill=c2)

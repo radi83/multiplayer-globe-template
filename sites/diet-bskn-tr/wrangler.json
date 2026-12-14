@@ -9,5 +9,21 @@
   "build": {
     "command": "npm run build"
   },
-  "observability": { "enabled": true }
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    {
+      "pattern": "diet.bid",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.diet.bid",
+      "custom_domain": true
+    },
+    {
+      "pattern": "diet.bskn.tr",
+      "custom_domain": true
+    }
+  ]
 }
