@@ -20,10 +20,6 @@
     {
       "pattern": "www.diet.bid",
       "custom_domain": true
-    },
-    {
-      "pattern": "diet.bskn.tr",
-      "custom_domain": true
     }
   ]
 }
