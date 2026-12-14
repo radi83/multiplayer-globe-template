@@ -291,22 +291,47 @@ html:not(.motion) .scan {
 }
 .pframe {
   margin: 0;
-  overflow: hidden;
-  background: var(--ink);
   border-radius: var(--r);
 }
-.pframe img {
+.pcard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.pcard img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: var(--r);
+  background: var(--ink);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
-.pframe .bp {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0% 0% 100% 0%);
+/* Kartın arka yüzü: aynı kadrajın teknik çizimi */
+.pcard .bp {
+  transform: rotateY(180deg);
+}
+html.motion .plate__stage {
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
 }
 html.motion .pframe {
-  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+html.motion .pcard {
+  will-change: transform;
+  box-shadow: 0 40px 70px -40px rgba(11, 12, 13, 0.55);
+  border-radius: var(--r);
+}
+html:not(.motion) .pframe {
+  position: relative;
+  overflow: hidden;
 }
 .plate__count {
   position: absolute;

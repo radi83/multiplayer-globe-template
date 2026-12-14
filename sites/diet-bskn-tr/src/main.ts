@@ -141,7 +141,10 @@ function plateScene(): void {
   const frames = $$<HTMLElement>(".pframe", section);
   const steps = $$<HTMLElement>(".pstep", section);
   const now = $(".plate__now", section);
-  const starts = [0, 1, 3, 5].map((v) => v / 7); // her karenin zaman çizelgesindeki başlangıcı
+  // Her kart: döner (1) + bekler (0.25) + desteden atılır (0.85). Son kart atılmaz.
+  const SLOT = 2.1;
+  const total = SLOT * (frames.length - 1) + 1.25;
+  const starts = frames.map((_, i) => (i * SLOT) / total);
 
   const setStep = (p: number) => {
     let active = 0;
@@ -156,28 +159,40 @@ function plateScene(): void {
   };
   setStep(0);
 
+  // Deste: üstteki kart önde, alttakiler hafif geride ve aşağıda.
+  frames.forEach((f, i) => {
+    gsap.set(f, { zIndex: frames.length - i, y: i * 14, scale: 1 - i * 0.035, rotateZ: i % 2 ? 1.2 : -1.2 });
+  });
+  gsap.set(frames[0]!, { rotateZ: 0 });
+
   const tl = gsap.timeline({
-    defaults: { ease: "none" },
+    defaults: { ease: "power2.inOut" },
     scrollTrigger: {
       trigger: section,
       start: "top top",
       end: "+=420%",
       pin: $(".plate__pin", section),
-      scrub: 0.6,
+      scrub: 0.7,
       onUpdate: (st) => setStep(st.progress),
     },
   });
+
   frames.forEach((f, i) => {
-    if (i > 0) {
-      tl.fromTo(f, { clipPath: "inset(100% 0% 0% 0% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 24px)", duration: 0.8, ease: "power2.inOut" })
-        .fromTo(f.querySelector("img"), { scale: 1.25 }, { scale: 1, duration: 1, ease: "power2.out" }, "<")
-        .to({}, { duration: 0.2 });
+    const card = f.querySelector(".pcard")!;
+    const at = i * SLOT;
+    // 1) Kendi ekseni etrafında döner: önde siyah-beyaz fotoğraf, arkada blueprint.
+    tl.to(card, { rotateY: 180, duration: 1, ease: "power3.inOut" }, at)
+      .to(f, { scale: 1.04, z: 60, duration: 0.5, ease: "power2.out" }, at)
+      .to(f, { scale: 1, z: 0, duration: 0.5, ease: "power2.in" }, at + 0.5);
+    if (i < frames.length - 1) {
+      // 2) Desteden atılır, alttaki kart öne gelir.
+      tl.to(f, { xPercent: -120, yPercent: -12, rotateZ: -14, rotateY: -18, opacity: 0, duration: 0.85, ease: "power2.in" }, at + 1.25);
+      const next = frames[i + 1]!;
+      tl.to(next, { y: 0, scale: 1, rotateZ: 0, duration: 0.85, ease: "power2.out" }, at + 1.3);
+      frames.slice(i + 2).forEach((g, k) => {
+        tl.to(g, { y: (k + 1) * 14, scale: 1 - (k + 1) * 0.035, duration: 0.85 }, at + 1.3);
+      });
     }
-    // Fotoğraf → blueprint: tarama çizgisi yukarıdan aşağı iner, çizim birebir üstüne kurulur.
-    tl.fromTo(f.querySelector(".bp"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8 })
-      .fromTo(f.querySelector(".scan"), { top: "0%", opacity: 1 }, { top: "100%", duration: 0.8 }, "<")
-      .to(f.querySelector(".scan"), { opacity: 0, duration: 0.05 })
-      .to({}, { duration: 0.15 });
   });
 }
 
