@@ -2,7 +2,7 @@
   "name": "diet-bskn-tr",
   "private": true,
   "version": "1.0.0",
-  "description": "diet.bskn.tr — Diyetisyen Özge Dalgıç: bilgilendirme sitesi",
+  "description": "diet.bid — Diyetisyen Özge Dalgıç: bilgilendirme sitesi",
   "type": "module",
   "scripts": {
     "dev": "vite",
