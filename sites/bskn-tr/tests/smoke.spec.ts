@@ -140,13 +140,27 @@ for (const p of PAGES) {
       await expect(cta).toHaveAttribute("href", "https://bskn.net");
     });
 
-    test("Certifications module (07): contains 12 certificates and document previews", async ({ page }) => {
+    test("Certifications module (07): lists 15 certificates and opens document previews", async ({ page, request }) => {
       await page.goto(p.path);
       await page.locator('.bento-card[data-card="07"] button').click();
       await expect(page.locator('.module-open-pane[data-pane="07"]')).toBeVisible();
 
       const certs = page.locator(".cert-card");
-      await expect(certs).toHaveCount(12);
+      await expect(certs).toHaveCount(15);
+
+      for (const filename of [
+        "btk-turk-savunma-sanayii-20261220.webp",
+        "openai-academy-scope-ai-solutions-20261216.webp",
+        "pru-aristto-mentor-20260925.webp",
+        "nakkas-company-training-20230419.webp",
+      ]) {
+        const trigger = certs.locator(`.cert-view-btn[data-zoom-trigger$="/${filename}"]`);
+        await expect(trigger).toHaveCount(1);
+        const source = await trigger.getAttribute("data-zoom-trigger");
+        const response = await request.get(new URL(source!, page.url()).toString());
+        expect(response.status()).toBe(200);
+        expect(response.headers()["content-type"]).toContain("image/webp");
+      }
 
       // Test opening a certificate zoom preview
       const thumb = page.locator(".cert-view-btn").first();
