@@ -496,7 +496,7 @@ export const SKILLS: SkillGroup[] = [
 ];
 
 export interface Credential {
-  title: string;
+  title: string | T;
   when: T;
   desc: T;
   /** public/uploads altındaki belge görseli; yoksa "Belgeyi gör" gösterilmez */
@@ -504,6 +504,24 @@ export interface Credential {
 }
 
 export const CERTIFICATES: Credential[] = [
+  {
+    title: t("Türk Savunma Sanayii Ürün ve Platformları", "Turkish Defence Industry Products and Platforms"),
+    when: t("BTK · Aralık 2026", "BTK · December 2026"),
+    desc: t(
+      "Bilgi Teknolojileri ve İletişim Kurumu tarafından düzenlenen çevrim içi eğitim. Katılım sertifikası, 20 Aralık 2026.",
+      "Online training by Türkiye’s Information and Communication Technologies Authority. Certificate of participation, 20 December 2026.",
+    ),
+    img: "btk-turk-savunma-sanayii-20261220.webp",
+  },
+  {
+    title: "Scope AI Solutions",
+    when: t("OpenAI Academy · Aralık 2026", "OpenAI Academy · December 2026"),
+    desc: t(
+      "Yapay zekâ kullanım senaryolarını belirleme, önceliklendirme ve çözüm kapsamını tanımlama üzerine dijital rozet. Düzenlenme: 16 Aralık 2026. Geçerlilik sonu: 16 Haziran 2027.",
+      "Digital badge for identifying and prioritising AI use cases and defining solution scope. Issued 16 December 2026. Expires 16 June 2027.",
+    ),
+    img: "openai-academy-scope-ai-solutions-20261216.webp",
+  },
   {
     title: "Cyber Security 101",
     when: t("Mind Tools for Business · Ekim 2026", "Mind Tools for Business · October 2026"),
@@ -526,9 +544,13 @@ export const CERTIFICATES: Credential[] = [
     img: "imarest-ai-marine-industry.webp",
   },
   {
-    title: "Mentor Development and Training Programme",
+    title: t("Mentor Belgesi", "Mentor Certificate"),
     when: t("PRU ARISTTO · Eylül 2026", "PRU ARISTTO · September 2026"),
-    desc: t("21–25 Eylül 2026. Sertifika bekleniyor.", "21–25 September 2026. Certificate pending."),
+    desc: t(
+      "Piri Reis Üniversitesi PRU ARISTTO Mentor Gelişim Programı başarıyla tamamlandı. 21–25 Eylül 2026.",
+      "Successfully completed Piri Reis University’s PRU ARISTTO Mentor Development Programme, 21–25 September 2026.",
+    ),
+    img: "pru-aristto-mentor-20260925.webp",
   },
   {
     title: "Türkiye’s Security Architecture in Our Century",
@@ -577,6 +599,15 @@ export const CERTIFICATES: Credential[] = [
     when: t("GEMİMO / Tamay Corp.", "GEMİMO / Tamay Corp."),
     desc: t("Gavarnör arıza tespiti ve Oil Mist Detector kursu.", "Governor fault diagnosis and Oil Mist Detector course."),
     img: "gemimo.png",
+  },
+  {
+    title: t("Şirket Oryantasyonu ve Gemi Emniyeti Eğitimi", "Company Orientation and Shipboard Safety Training"),
+    when: t("Nakkaş Denizcilik · Nisan 2023", "Nakkaş Denizcilik · April 2023"),
+    desc: t(
+      "17–19 Nisan 2023. Kimyasal tanker emniyeti, CDI/SIRE denetimleri, risk değerlendirmesi ve kök neden analizi konularını kapsayan şirket eğitimi.",
+      "17–19 April 2023. Company training covering chemical tanker safety, CDI/SIRE inspections, risk assessment and root cause analysis.",
+    ),
+    img: "nakkas-company-training-20230419.webp",
   },
 ];
 
