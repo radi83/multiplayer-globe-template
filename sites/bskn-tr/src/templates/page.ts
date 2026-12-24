@@ -20,6 +20,11 @@ import { copyFor, type Copy } from "../copy.ts";
 
 export const LANG_PATH: Record<Lang, string> = { tr: "/", en: "/en/" };
 
+const CV_PATH: Record<Lang, string> = {
+  tr: "cv/2026-12-24/Murat_Can_Baskan_CV_Signature_White_TR.pdf",
+  en: "cv/2026-12-24/Murat_Can_Baskan_CV_EN.pdf",
+};
+
 const UPLOADS_DIR = fileURLToPath(new URL("../../public/uploads/", import.meta.url));
 const hasUpload = (f?: string): boolean => !!f && existsSync(resolve(UPLOADS_DIR, f));
 
@@ -88,7 +93,7 @@ ${verification?.google ? `<meta name="google-site-verification" content="${esc(v
 
 function renderHeader(lang: Lang, c: Copy): string {
   const root = r(lang);
-  const cvPath = lang === "tr" ? `${root}cv/Murat_Can_Baskan_CV_Signature_White_TR.pdf` : `${root}cv/Murat_Can_Baskan_CV_EN.pdf`;
+  const cvPath = `${root}${CV_PATH[lang]}`;
   const otherPath = c.langSwitchPath;
 
   return `<header class="site-header">
@@ -633,8 +638,8 @@ function renderOpenModule09(_lang: Lang, c: Copy): string {
 
 function renderOpenModule10(lang: Lang, c: Copy): string {
   const root = r(lang);
-  const cvTr = `${root}cv/Murat_Can_Baskan_CV_Signature_White_TR.pdf`;
-  const cvEn = `${root}cv/Murat_Can_Baskan_CV_EN.pdf`;
+  const cvTr = `${root}${CV_PATH.tr}`;
+  const cvEn = `${root}${CV_PATH.en}`;
 
   return `<section class="module-open-pane" data-pane="10" hidden>
     <div class="contact-layout">
